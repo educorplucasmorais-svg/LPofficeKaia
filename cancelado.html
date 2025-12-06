@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento Cancelado - KAIA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0a1628 0%, #1e3a5f 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+
+        .container {
+            text-align: center;
+            padding: 2rem;
+            max-width: 600px;
+        }
+
+        .cancel-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #ef4444;
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #93c5fd;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .button {
+            display: inline-block;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            margin: 1rem;
+            transition: all 0.3s;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.5);
+        }
+
+        .button-secondary {
+            background: transparent;
+            border: 2px solid rgba(59, 130, 246, 0.5);
+        }
+
+        .button-secondary:hover {
+            border-color: rgba(59, 130, 246, 1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="cancel-icon"></div>
+        <h1>Pagamento Cancelado</h1>
+        <p>Você cancelou o processo de pagamento.</p>
+        <p>Nenhuma cobrança foi realizada em sua conta.</p>
+        
+        <p style="margin-top: 2rem; color: #34d399;">Gostaria de tentar novamente?</p>
+        
+        <div>
+            <a href="/#planos" class="button">Voltar aos Planos</a>
+            <a href="/" class="button button-secondary">Voltar à Página Inicial</a>
+        </div>
+    </div>
+</body>
+</html>

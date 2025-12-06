@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAIA - EvoluÃ§Ã£o ContÃ­nua de Pessoas com IA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00c6ff;
+            --secondary: #0072ff;
+            --accent: #ff7a35;
+            --dark: #020712;
+            --dark-light: #0a1628;
+            --text: #e6f7ff;
+            --text-muted: #a9c6d8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(2, 7, 18, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 198, 255, 0.1);
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 4rem;
+            background: radial-gradient(ellipse at top, rgba(0, 198, 255, 0.15), transparent 50%),
+                        radial-gradient(ellipse at bottom, rgba(0, 114, 255, 0.1), transparent 50%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 198, 255, 0.3), transparent 70%);
+            border-radius: 50%;
+            top: -250px;
+            right: -250px;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.5; }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(0, 198, 255, 0.1);
+            border: 1px solid rgba(0, 198, 255, 0.3);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 198, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 198, 255, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid rgba(0, 198, 255, 0.5);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 198, 255, 0.1);
+            border-color: var(--primary);
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 4rem 2rem;
+            background: rgba(0, 198, 255, 0.05);
+            border-top: 1px solid rgba(0, 198, 255, 0.1);
+            border-bottom: 1px solid rgba(0, 198, 255, 0.1);
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .section-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            background: rgba(0, 198, 255, 0.1);
+            border: 1px solid rgba(0, 198, 255, 0.3);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(0, 198, 255, 0.05), rgba(0, 114, 255, 0.05));
+            border: 1px solid rgba(0, 198, 255, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 198, 255, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            background: radial-gradient(ellipse at center, rgba(0, 198, 255, 0.08), transparent 70%);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .pricing-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        .pricing-card {
+            background: linear-gradient(135deg, rgba(0, 198, 255, 0.1), rgba(0, 114, 255, 0.05));
+            border: 1px solid rgba(0, 198, 255, 0.3);
+            border-radius: 24px;
+            padding: 3rem;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .pricing-card.pricing-dark {
+            background: radial-gradient(circle at top, rgba(0,198,255,0.15), #020712);
+            border-radius: 24px;
+            border: 1px solid rgba(0,198,255,0.25);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+            color: #e6f7ff;
+        }
+
+        .pricing-card.pricing-dark .pricing-header {
+            border-bottom: 1px solid rgba(0,198,255,0.15);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-card.pricing-dark .pricing-description,
+        .pricing-card.pricing-dark .pricing-features li {
+            color: #a9c6d8;
+        }
+
+        .pricing-card.pricing-dark .price-value {
+            color: #00c6ff;
+        }
+
+        .pricing-card.pricing-dark.featured {
+            border: 1px solid #00c6ff;
+            box-shadow: 0 30px 80px rgba(0,198,255,0.5);
+            transform: translateY(-8px);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 198, 255, 0.3);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+            box-shadow: 0 30px 60px rgba(0, 198, 255, 0.4);
+            transform: scale(1.02);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--accent), #ff5722);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .pricing-header {
+            margin-bottom: 2rem;
+        }
+
+        .pricing-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-description {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .pricing-price {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: baseline;
+            gap: 0.3rem;
+        }
+
+        .price-currency {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .price-value {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .price-period {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2.5rem;
+        }
+
+        .pricing-features li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(0, 198, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .feature-check {
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        .btn-pricing {
+            width: 100%;
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-gradient {
+            position: relative;
+            background: #ff7a35;
+            color: #fff;
+            border-radius: 999px;
+            font-weight: 700;
+            text-transform: none;
+        }
+
+        .btn-gradient::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(circle at 50% 120%, rgba(255,122,53,0.7), transparent 60%);
+            opacity: 0.7;
+            z-index: -1;
+        }
+
+        .pricing-roi {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(0, 198, 255, 0.2);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .pricing-note {
+            margin-top: 3rem;
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(0, 198, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 198, 255, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-light);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(0, 198, 255, 0.1);
+        }
+
+        footer p {
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .pricing-grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 3rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .stat-item h3 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <div class="logo">KAIA</div>
+            <ul class="nav-links">
+                <li><a href="#recursos">Recursos</a></li>
+                <li><a href="#pricing">Planos</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tag">EvoluÃ§Ã£o ContÃ­nua de Pessoas</span>
+            <h1>Desenvolva pessoas<br><span style="color:#00c6ff;">3x mais rÃ¡pido</span><br>com IA</h1>
+            <p>Kaia mapeia potencial, cria PDIs personalizados e ativa rituais de lideranÃ§a. Da anÃ¡lise Ã  aÃ§Ã£o, em minutos. Sem chatbots. InteligÃªncia real para resultados reais.</p>
+            <div class="cta-buttons">
+                <a href="#pricing" class="btn btn-primary">Ver Planos</a>
+                <a href="https://revelaia.tech/kaia/hub" class="btn btn-secondary">Testar MVP</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>+3x</h3>
+                <p>PrecisÃ£o em PDI</p>
+            </div>
+            <div class="stat-item">
+                <h3>-28%</h3>
+                <p>Turnover Potencial</p>
+            </div>
+            <div class="stat-item">
+                <h3>7d</h3>
+                <p>AtÃ© 1Âº DiagnÃ³stico</p>
+            </div>
+            <div class="stat-item">
+                <h3>360Â°</h3>
+                <p>VisÃ£o Integrada</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="recursos">
+        <div class="section-content">
+            <div class="section-header">
+                <span class="section-tag">RECURSOS</span>
+                <h2>O que Kaia <span style="color:#00c6ff;">oferece</span></h2>
+                <p>SoluÃ§Ãµes completas para diagnÃ³stico, desenvolvimento e retenÃ§Ã£o de talentos.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">ðŸŽ¯</div>
+                    <h3>Mapeamento Comportamental</h3>
+                    <p>DISC, QP e sinais de potencial em uma leitura unificada.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">ðŸ“ˆ</div>
+                    <h3>PDI Inteligente</h3>
+                    <p>Planos de desenvolvimento personalizados com metas e rituais.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">ðŸ¤</div>
+                    <h3>Rituais de LideranÃ§a</h3>
+                    <p>SugestÃµes de foco para 1:1, feedbacks e construÃ§Ã£o de cultura.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">ðŸ“Š</div>
+                    <h3>People Analytics</h3>
+                    <p>MÃ©tricas de engajamento, aderÃªncia a PDIs e evoluÃ§Ã£o por squad.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">âš ï¸</div>
+                    <h3>Risco de SaÃ­da</h3>
+                    <p>Sinais precoces de churn com fatores de risco e plano de aÃ§Ã£o.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">ðŸ’¡</div>
+                    <h3>Consultoria IA</h3>
+                    <p>Suporte especializado para implementaÃ§Ã£o e resultados garantidos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+        <div class="section-content">
+            <div class="section-header">
+                <span class="section-tag">PLANOS</span>
+                <h2>Escolha o plano <span style="color:#00c6ff;">ideal</span></h2>
+                <p>Comece gratuitamente e escale conforme sua necessidade. Cada plano foi pensado para um estÃ¡gio diferente da sua jornada com a Kaia.</p>
+            </div>
+
+            <div class="pricing-grid pricing-grid-3">
+                <!-- Plano 1: Me Conhecer -->
+                <div class="pricing-card pricing-dark">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Me Conhecer</h3>
+                        <p class="pricing-description">Teste comportamental completo</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-currency">R$</span><span class="price-value">49,90</span>
+                        <span class="price-period">/mÃªs</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><span class="feature-check">â€¢</span> DISC</li>
+                        <li><span class="feature-check">â€¢</span> Quociente de Potencial</li>
+                        <li><span class="feature-check">â€¢</span> Sabotadores</li>
+                    </ul>
+                    <a href="https://wa.me/5531993044867?text=Quero%20o%20plano%20Me%20Conhecer%20da%20Kaia" 
+                       class="btn btn-pricing btn-gradient">
+                        ComeÃ§ar Agora
+                    </a>
+                </div>
+
+                <!-- Plano 2: Crescimento SaudÃ¡vel -->
+                <div class="pricing-card pricing-dark featured">
+                    <div class="pricing-badge">MAIS POPULAR</div>
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Crescimento SaudÃ¡vel</h3>
+                        <p class="pricing-description">Para negÃ³cios em crescimento</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-currency">R$</span><span class="price-value">89,90</span>
+                        <span class="price-period">/mÃªs</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><span class="feature-check">â€¢</span> Tudo do plano <strong>Me Conhecer</strong></li>
+                        <li><span class="feature-check">â€¢</span> Soft Skills</li>
+                        <li><span class="feature-check">â€¢</span> LideranÃ§a</li>
+                        <li><span class="feature-check">â€¢</span> PDI Estruturado</li>
+                    </ul>
+                    <a href="https://wa.me/5531993044867?text=Quero%20o%20plano%20Crescimento%20Saud%C3%A1vel%20da%20Kaia" 
+                       class="btn btn-pricing btn-gradient">
+                        ComeÃ§ar Agora
+                    </a>
+                </div>
+
+                <!-- Plano 3: Conselho Bom -->
+                <div class="pricing-card pricing-dark">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Conselho Bom</h3>
+                        <p class="pricing-description">SoluÃ§Ãµes sob medida</p>
+                    </div>
+                    <div class="pricing-price">
+                        <span class="price-currency">R$</span><span class="price-value">109,90</span>
+                        <span class="price-period">/mÃªs</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><span class="feature-check">â€¢</span> Tudo do plano <strong>Crescimento SaudÃ¡vel</strong></li>
+                        <li><span class="feature-check">â€¢</span> Consultoria individual (2h)</li>
+                        <li><span class="feature-check">â€¢</span> AutomaÃ§Ã£o personalizada</li>
+                        <li><span class="feature-check">â€¢</span> AtÃ© 3 unidades/negÃ³cios</li>
+                    </ul>
+                    <a href="https://wa.me/5531993044867?text=Quero%20o%20plano%20Conselho%20Bom%20da%20Kaia" 
+                       class="btn btn-pricing btn-gradient">
+                        ComeÃ§ar Agora
+                    </a>
+                </div>
+            </div>
+
+            <div class="pricing-note">
+                <p>ðŸ’¡ <strong>Teste grÃ¡tis por 7 dias</strong> â€¢ Sem cartÃ£o de crÃ©dito â€¢ Cancele quando quiser</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p><strong>Pronto para revolucionar sua gestÃ£o de pessoas?</strong></p>
+        <p style="margin-top: 1rem;">
+            <a href="https://wa.me/5531993044867" style="color: var(--primary); text-decoration: none;">Falar no WhatsApp</a> â€¢ 
+            <a href="mailto:contato@revelaia.tech" style="color: var(--primary); text-decoration: none;">Enviar Email</a>
+        </p>
+        <p style="margin-top: 2rem; font-size: 0.9rem;">Â© 2024 KAIA - Revela IA. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
